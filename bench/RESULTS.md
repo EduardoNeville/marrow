@@ -4,9 +4,9 @@
 
 ## What was measured
 
-Each tool was asked for the main content of the same 10 public pages, as markdown, once per page. For every run the harness records wall-clock time, output size, which of the page's four `must_contain` content markers survived, and which of its three `must_not_contain` boilerplate markers leaked into the output. Coverage is `found / total` content markers, noise is `found / total` boilerplate markers. Higher coverage is better, lower noise is better.
+Each tool was asked for the main content of the same 10 public pages, as markdown, once per page. For every run, the harness records wall-clock time, output size, which of the page's four `must_contain` content markers survived, and which of its three `must_not_contain` boilerplate markers leaked into the output. Coverage is `found / total` content markers and noise is `found / total` boilerplate markers: higher coverage is better, lower noise is better.
 
-Note on cloud Firecrawl: it is absent. `npx firecrawl-cli` keyless cloud access is refused from this machine's IP (the service detects a VPN/proxy), so the honest self-hosted Firecrawl data point here is `firecrawl-local`.
+Note on cloud Firecrawl: it's absent. The service refuses `npx firecrawl-cli` keyless cloud access from this machine's IP (it detects a VPN/proxy), so the honest self-hosted Firecrawl data point here is `firecrawl-local`.
 
 ## Tools
 
@@ -50,8 +50,8 @@ Fixture notes:
 ## Method
 
 - Date: 2026-12-03; one run per (tool, url), 6 tools x 10 fixtures = 60 runs, sequential, 90s timeout per call; total wall clock 75.3s.
-- Wall clock is the whole subprocess: process start, HTTP fetch(s), extraction. It includes framework startup, so CLI tools pay a startup tax that long-running services do not.
-- Markers were fixed in `bench/fixtures.json` before the run, from the pages themselves, and never from a single tool's output. Matching is case-insensitive substring matching.
+- Wall clock is the whole subprocess: process start, HTTP fetch(s), extraction. Framework startup is in there too. CLI tools pay that startup tax; long-running services don't.
+- Markers were fixed in `bench/fixtures.json` before the run, taken from the pages themselves rather than a single tool's output. Matching is case-insensitive substring matching.
 - A timeout, a non-zero exit, an HTTP error or empty output counts as a failure. Failed runs score 0 coverage and are excluded from latency statistics.
 - Machine: single local machine, linux python 3.13.5. Tools and versions: `marrow` 0.1.0, `firecrawl-local` firecrawl-local 0.1.1, `trafilatura` 2.4.0, `defuddle` 0.19.3, `pi-http` node v24.21.0, @mozilla/readability 0.6.0, linkedom 0.16.11, turndown 7.2.4, defuddle 0.19.3, `jina` hosted (r.jina.ai), no version.
 - Raw rows: [`bench/results.json`](results.json).
@@ -147,9 +147,9 @@ Per-fixture output size in characters (0 for failed runs):
 - Three lowest-coverage fixtures across all tools: `hn-thread` (71%), `vercel-changelog` (71%), `github-rust-release` (88%). A fixture where every tool scores low says more about the fixture (JS shell, non-article layout, anti-bot wall) than about the tools.
 - Content markers missed, by tool: `marrow` (vercel-changelog, github-rust-release); `trafilatura` (hn-thread); `defuddle` (vercel-changelog, github-rust-release); `pi-http` (vercel-changelog, github-rust-release).
 - Highest mean boilerplate leakage: `firecrawl-local` 37%, `jina` 13%, `trafilatura` 10%. Readability-style extractors keep some chrome on marketing and app pages; header/footer suppression is part of the product, not a detail.
-- One run per (tool, url): no warmup, no repeated sampling, so p90 over 10 fixtures is just the second-worst successful run. Network conditions and CDN cache state move single runs by tens of percent.
-- Wall clock includes interpreter/binary startup (node, python, curl, and for services a warm server). The hosted `jina` row also includes a cross-internet round trip to a third-party service, so it is not directly comparable to local extraction; it is included as a labelled reference, and it is the least reproducible row: on the BBC fixture alone it has been seen to follow an ad redirect and return a 1x1 tracker image description with HTTP 200 instead of the article.
-- Markers test survival of specific phrases, not overall fidelity: a tool can score 100% coverage and still drop tables, ordering or code fences. Output size (`mean chars`) is the crude proxy for completeness, and no tool was scored on markdown structure quality here. Pick a phrase that straddles an inline link and a tool that renders links as `[text](url)` will lose that marker even though the words are there.
+- One run per (tool, url): no warmup, no repeated sampling. p90 over 10 fixtures is just the second-worst successful run. Network conditions and CDN cache state move single runs by tens of percent.
+- Wall clock includes interpreter/binary startup (node, python, curl, and for services a warm server). The hosted `jina` row adds a cross-internet round trip to a third-party service. It isn't directly comparable to local extraction. It's kept as a labelled reference, but it's the least reproducible row: on the BBC fixture alone it's been seen to follow an ad redirect and return a 1x1 tracker image description with HTTP 200 instead of the article.
+- Markers test survival of specific phrases, not overall fidelity: a tool can score 100% coverage and still drop tables, ordering or code fences. Output size (`mean chars`) is the crude proxy for completeness. No tool was scored on markdown structure quality here. Pick a phrase that straddles an inline link, and a tool that renders links as `[text](url)` will lose that marker even though the words are there.
 - The JavaScript-rendered fixture (`vercel-changelog`) can only be won by a tool that renders, and it is worth 10% of the mean coverage of every tool: one row decides a tenth of the ranking.
 
 ## Reproducing
@@ -164,6 +164,6 @@ python3 bench/bench.py --render   # rebuild RESULTS.md from the existing results
 python3 bench/verify_fixtures.py  # re-check every marker against the live page
 ```
 
-Defaults match the commands above. Override them with `MARROW_BENCH_MARROW_URL`, `MARROW_BENCH_FIRECRAWL_URL`, `MARROW_BENCH_TRAF_PYTHON` (the venv python) and `MARROW_BENCH_NPM_ROOT` (the `node_modules` holding `defuddle`, `linkedom`, `@mozilla/readability` and `turndown`). Set the npm root before the first run: `MARROW_BENCH_NPM_ROOT=$(npm root -g)`.
+The defaults match the commands above. Override them with `MARROW_BENCH_MARROW_URL`, `MARROW_BENCH_FIRECRAWL_URL`, `MARROW_BENCH_TRAF_PYTHON` (the venv python) and `MARROW_BENCH_NPM_ROOT` (the `node_modules` holding `defuddle`, `linkedom`, `@mozilla/readability` and `turndown`). Set the npm root before the first run: `MARROW_BENCH_NPM_ROOT=$(npm root -g)`.
 
-`bench/verify_fixtures.py` re-fetches every fixture and reports, per marker, whether it is still on the page. Fixtures rot when pages are edited, and a stale marker silently lowers every tool's coverage.
+`bench/verify_fixtures.py` re-fetches every fixture and reports, per marker, whether it's still on the page. Pages get edited, fixtures rot, and a stale marker silently lowers every tool's coverage.

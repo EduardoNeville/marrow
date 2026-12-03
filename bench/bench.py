@@ -301,15 +301,15 @@ def render(results, fixtures):
 
     lines.append("## What was measured\n")
     lines.append(
-        "Each tool was asked for the main content of the same 10 public pages, as markdown, once per page. For every "
-        "run the harness records wall-clock time, output size, which of the page's four `must_contain` content markers "
-        "survived, and which of its three `must_not_contain` boilerplate markers leaked into the output. Coverage is "
-        "`found / total` content markers, noise is `found / total` boilerplate markers. Higher coverage is better, "
-        "lower noise is better.\n")
+        "Each tool was asked for the main content of the same 10 public pages, as markdown, once per "
+        "page. For every run, the harness records wall-clock time, output size, which of the page's four "
+        "`must_contain` content markers survived, and which of its three `must_not_contain` boilerplate "
+        "markers leaked into the output. Coverage is `found / total` content markers and noise is "
+        "`found / total` boilerplate markers: higher coverage is better, lower noise is better.\n")
     lines.append(
-        "Note on cloud Firecrawl: it is absent. `npx firecrawl-cli` keyless cloud access is refused from this "
-        "machine's IP (the service detects a VPN/proxy), so the honest self-hosted Firecrawl data point here is "
-        "`firecrawl-local`.\n")
+        "Note on cloud Firecrawl: it's absent. The service refuses `npx firecrawl-cli` keyless cloud access "
+        "from this machine's IP (it detects a VPN/proxy), so the honest self-hosted Firecrawl data point "
+        "here is `firecrawl-local`.\n")
 
     lines.append("## Tools\n")
     lines.append(md_table(
@@ -330,10 +330,10 @@ def render(results, fixtures):
     lines.append(
         f"- Date: {meta['date']}; one run per (tool, url), {len(tool_names)} tools x {len(fixtures)} fixtures = "
         f"{len(rows)} runs, sequential, {meta['timeout_s']}s timeout per call; total wall clock {meta['wall_clock_s']}s.")
-    lines.append("- Wall clock is the whole subprocess: process start, HTTP fetch(s), extraction. It includes "
-                 "framework startup, so CLI tools pay a startup tax that long-running services do not.")
-    lines.append("- Markers were fixed in `bench/fixtures.json` before the run, from the pages themselves, and never "
-                 "from a single tool's output. Matching is case-insensitive substring matching.")
+    lines.append("- Wall clock is the whole subprocess: process start, HTTP fetch(s), extraction. Framework startup "
+                 "is in there too. CLI tools pay that startup tax; long-running services don't.")
+    lines.append("- Markers were fixed in `bench/fixtures.json` before the run, taken from the pages themselves "
+                 "rather than a single tool's output. Matching is case-insensitive substring matching.")
     lines.append("- A timeout, a non-zero exit, an HTTP error or empty output counts as a failure. Failed runs score "
                  "0 coverage and are excluded from latency statistics.")
     lines.append(f"- Machine: single local machine, {meta['platform']}. Tools and versions: "
@@ -401,8 +401,8 @@ def render(results, fixtures):
             ["tool", "fixture", "chars", "latency"],
             [[f"`{r['tool']}`", r["fixture_id"], r["chars"], f"{r['ms']/1000:.2f}s"] for r in empty]))
         lines.append("")
-        lines.append("These are not harness failures (the tool exited 0 and printed text) but the output contains none "
-                     "of the page's content: something else was fetched or extracted. They score 0 coverage above.")
+        lines.append("These are not harness failures — the tool exited 0 and printed text — but the output contains none of "
+                     "the page's content: something else was fetched or extracted. They score 0 coverage above.")
         lines.append("")
 
     lines.append("## Where marrow loses, and caveats\n")
@@ -418,14 +418,12 @@ def render(results, fixtures):
                  "python3 bench/bench.py            # re-run everything, rewrites results.json + RESULTS.md\n"
                  "python3 bench/bench.py --render   # rebuild RESULTS.md from the existing results.json\n"
                  "python3 bench/verify_fixtures.py  # re-check every marker against the live page\n```\n")
-    lines.append("Defaults match the commands above. Override them with `MARROW_BENCH_MARROW_URL`, "
+    lines.append("The defaults match the commands above. Override them with `MARROW_BENCH_MARROW_URL`, "
                  "`MARROW_BENCH_FIRECRAWL_URL`, `MARROW_BENCH_TRAF_PYTHON` (the venv python) and "
-                 "`MARROW_BENCH_NPM_ROOT` (the `node_modules` holding `defuddle`, `linkedom`, "
-                 "`@mozilla/readability` and `turndown`). Set the npm root before the first run: "
-                 "`MARROW_BENCH_NPM_ROOT=$(npm root -g)`.\n")
-    lines.append("`bench/verify_fixtures.py` re-fetches every fixture and reports, per marker, whether it is still on "
-                 "the page. Fixtures rot when pages are edited, and a stale marker silently lowers every tool's "
-                 "coverage.\n")
+                 "`MARROW_BENCH_NPM_ROOT` (the `node_modules` holding `defuddle`, `linkedom`, `@mozilla/readability` "
+                 "and `turndown`). Set the npm root before the first run: `MARROW_BENCH_NPM_ROOT=$(npm root -g)`.\n")
+    lines.append("`bench/verify_fixtures.py` re-fetches every fixture and reports, per marker, whether it's still on "
+                 "the page. Pages get edited, fixtures rot, and a stale marker silently lowers every tool's coverage.\n")
     return "\n".join(lines)
 
 
@@ -517,19 +515,19 @@ def caveats(results, fixtures, aggs, tool_names):
                  + ", ".join(f"`{t}` {aggs[t]['noise']:.0%}" for t in noisy)
                  + ". Readability-style extractors keep some chrome on marketing and app pages; header/footer "
                    "suppression is part of the product, not a detail.")
-    notes.append("One run per (tool, url): no warmup, no repeated sampling, so p90 over 10 fixtures is just the "
+    notes.append("One run per (tool, url): no warmup, no repeated sampling. p90 over 10 fixtures is just the "
                  "second-worst successful run. Network conditions and CDN cache state move single runs by tens of "
                  "percent.")
-    notes.append("Wall clock includes interpreter/binary startup (node, python, curl, and for services a warm server). "
-                 "The hosted `jina` row also includes a cross-internet round trip to a third-party service, so it is "
-                 "not directly comparable to local extraction; it is included as a labelled reference, and it is the "
-                 "least reproducible row: on the BBC fixture alone it has been seen to follow an ad redirect and return "
-                 "a 1x1 tracker image description with HTTP 200 instead of the article.")
-    notes.append("Markers test survival of specific phrases, not overall fidelity: a tool can score 100% coverage "
-                 "and still drop tables, ordering or code fences. Output size (`mean chars`) is the crude proxy for "
-                 "completeness, and no tool was scored on markdown structure quality here. Pick a phrase that straddles "
-                 "an inline link and a tool that renders links as `[text](url)` will lose that marker even though the "
-                 "words are there.")
+    notes.append("Wall clock includes interpreter/binary startup (node, python, curl, and for services a warm "
+                 "server). The hosted `jina` row adds a cross-internet round trip to a third-party service. It isn't "
+                 "directly comparable to local extraction. It's kept as a labelled reference, but it's the least "
+                 "reproducible row: on the BBC fixture alone it's been seen to follow an ad redirect and return a 1x1 "
+                 "tracker image description with HTTP 200 instead of the article.")
+    notes.append("Markers test survival of specific phrases, not overall fidelity: a tool can score 100% coverage and "
+                 "still drop tables, ordering or code fences. Output size (`mean chars`) is the crude proxy for "
+                 "completeness. No tool was scored on markdown structure quality here. Pick a phrase that straddles "
+                 "an inline link, and a tool that renders links as `[text](url)` will lose that marker even though "
+                 "the words are there.")
     js_ids = [f["id"] for f in fixtures if f.get("js_rendered")]
     if js_ids:
         notes.append("The JavaScript-rendered fixture "
