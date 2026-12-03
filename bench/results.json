@@ -1,0 +1,2583 @@
+{
+ "meta": {
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T15:29:46+0100",
+  "runs_per_pair": 1,
+  "timeout_s": 90,
+  "wall_clock_s": 81.7,
+  "tool_order": [
+   "marrow",
+   "firecrawl-local",
+   "trafilatura",
+   "defuddle",
+   "pi-http",
+   "jina"
+  ],
+  "versions": {
+   "marrow": "0.1.0",
+   "firecrawl-local": "firecrawl-local 0.1.1",
+   "trafilatura": "2.4.0",
+   "defuddle": "0.19.3",
+   "pi-http": "node v24.21.0, @mozilla/readability 0.6.0, linkedom 0.16.11, turndown 7.2.4, defuddle 0.19.3",
+   "jina": "hosted (r.jina.ai), no version"
+  },
+  "platform": "linux python 3.13.5"
+ },
+ "rows": [
+  {
+   "tool": "marrow",
+   "fixture_id": "mdn-array-map",
+   "category": "docs (JS reference)",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+   "ok": true,
+   "error": "",
+   "chars": 11776,
+   "ms": 514.7,
+   "must_contain_found": [
+    "creates a new array",
+    "callbackFn",
+    "Mapping an array of numbers",
+    "an array of square roots"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "marrow",
+   "fixture_id": "cloudflare-pqc",
+   "category": "engineering blog",
+   "url": "https://blog.cloudflare.com/project-quantum-leap/",
+   "ok": true,
+   "error": "",
+   "chars": 10073,
+   "ms": 252.9,
+   "must_contain_found": [
+    "post-quantum",
+    "Merkle Tree Certificates",
+    "73% of browser-generated connections",
+    "post-quantum by 2029"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "marrow",
+   "fixture_id": "bbc-turing",
+   "category": "news article",
+   "url": "https://www.bbc.com/news/technology-18475646",
+   "ok": true,
+   "error": "",
+   "chars": 8061,
+   "ms": 278.2,
+   "must_contain_found": [
+    "thinking machine",
+    "Turing Test",
+    "Noel Sharkey",
+    "conjectures are of great importance"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "marrow",
+   "fixture_id": "hn-thread",
+   "category": "forum thread (HN)",
+   "url": "https://news.ycombinator.com/item?id=50744609",
+   "ok": true,
+   "error": "",
+   "chars": 50006,
+   "ms": 1657.3,
+   "must_contain_found": [
+    "hybrid version",
+    "Shor's algorithm",
+    "quantum computers",
+    "post-quantum"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "marrow",
+   "fixture_id": "wikipedia-rust",
+   "category": "encyclopedia (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+   "ok": true,
+   "error": "",
+   "chars": 196075,
+   "ms": 502.0,
+   "must_contain_found": [
+    "zero-cost abstractions",
+    "ownership and borrowing",
+    "Servo",
+    "garbage collection"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "marrow",
+   "fixture_id": "vercel-changelog",
+   "category": "SPA / JS-rendered changelog",
+   "url": "https://vercel.com/changelog",
+   "ok": true,
+   "error": "",
+   "chars": 1353,
+   "ms": 238.5,
+   "must_contain_found": [
+    "SubQ Savant 1.4"
+   ],
+   "must_contain_missing": [
+    "Builds now initialize up to 14s faster",
+    "Janos Szathmary",
+    "Vercel CI now supports public GitHub repositories"
+   ],
+   "must_not_contain_found": [],
+   "coverage": 0.25,
+   "noise": 0.0
+  },
+  {
+   "tool": "marrow",
+   "fixture_id": "linear-home",
+   "category": "marketing page",
+   "url": "https://linear.app/",
+   "ok": true,
+   "error": "",
+   "chars": 7480,
+   "ms": 565.7,
+   "must_contain_found": [
+    "The product development system for teams and agents",
+    "Reduces noise and restores momentum",
+    "Powering the companies building the future",
+    "Designed for speed"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "marrow",
+   "fixture_id": "rust-book-ownership",
+   "category": "tutorial with code blocks",
+   "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+   "ok": true,
+   "error": "",
+   "chars": 27920,
+   "ms": 169.0,
+   "must_contain_found": [
+    "govern how a Rust program manages memory",
+    "The Stack and the Heap",
+    "last in, first out",
+    "solid foundation"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "marrow",
+   "fixture_id": "github-rust-release",
+   "category": "release notes",
+   "url": "https://github.com/rust-lang/rust/releases/tag/1.76.0",
+   "ok": true,
+   "error": "",
+   "chars": 6202,
+   "ms": 285.1,
+   "must_contain_found": [
+    "ABI compatibility",
+    "type_name_of_val",
+    "Stabilized APIs"
+   ],
+   "must_contain_missing": [
+    "Rust 1.76.0"
+   ],
+   "must_not_contain_found": [],
+   "coverage": 0.75,
+   "noise": 0.0
+  },
+  {
+   "tool": "marrow",
+   "fixture_id": "postgres-join",
+   "category": "docs with tables",
+   "url": "https://www.postgresql.org/docs/current/tutorial-join.html",
+   "ok": true,
+   "error": "",
+   "chars": 5929,
+   "ms": 213.6,
+   "must_contain_found": [
+    "join queries",
+    "multiple tables at once",
+    "Hayward",
+    "There is no result row"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "firecrawl-local",
+   "fixture_id": "mdn-array-map",
+   "category": "docs (JS reference)",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+   "ok": true,
+   "error": "",
+   "chars": 15694,
+   "ms": 134.8,
+   "must_contain_found": [
+    "creates a new array",
+    "callbackFn",
+    "Mapping an array of numbers",
+    "an array of square roots"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [
+    "Skip to main content"
+   ],
+   "coverage": 1.0,
+   "noise": 0.3333333333333333
+  },
+  {
+   "tool": "firecrawl-local",
+   "fixture_id": "cloudflare-pqc",
+   "category": "engineering blog",
+   "url": "https://blog.cloudflare.com/project-quantum-leap/",
+   "ok": true,
+   "error": "",
+   "chars": 11352,
+   "ms": 184.6,
+   "must_contain_found": [
+    "post-quantum",
+    "Merkle Tree Certificates",
+    "73% of browser-generated connections",
+    "post-quantum by 2029"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [
+    "Skip to content"
+   ],
+   "coverage": 1.0,
+   "noise": 0.3333333333333333
+  },
+  {
+   "tool": "firecrawl-local",
+   "fixture_id": "bbc-turing",
+   "category": "news article",
+   "url": "https://www.bbc.com/news/technology-18475646",
+   "ok": true,
+   "error": "",
+   "chars": 9165,
+   "ms": 224.2,
+   "must_contain_found": [
+    "thinking machine",
+    "Turing Test",
+    "Noel Sharkey",
+    "conjectures are of great importance"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "firecrawl-local",
+   "fixture_id": "hn-thread",
+   "category": "forum thread (HN)",
+   "url": "https://news.ycombinator.com/item?id=50744609",
+   "ok": true,
+   "error": "",
+   "chars": 95440,
+   "ms": 969.8,
+   "must_contain_found": [
+    "hybrid version",
+    "Shor's algorithm",
+    "quantum computers",
+    "post-quantum"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [
+    "Guidelines",
+    "login"
+   ],
+   "coverage": 1.0,
+   "noise": 0.6666666666666666
+  },
+  {
+   "tool": "firecrawl-local",
+   "fixture_id": "wikipedia-rust",
+   "category": "encyclopedia (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+   "ok": true,
+   "error": "",
+   "chars": 206866,
+   "ms": 544.9,
+   "must_contain_found": [
+    "zero-cost abstractions",
+    "ownership and borrowing",
+    "Servo",
+    "garbage collection"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [
+    "Jump to content"
+   ],
+   "coverage": 1.0,
+   "noise": 0.3333333333333333
+  },
+  {
+   "tool": "firecrawl-local",
+   "fixture_id": "vercel-changelog",
+   "category": "SPA / JS-rendered changelog",
+   "url": "https://vercel.com/changelog",
+   "ok": true,
+   "error": "",
+   "chars": 5003,
+   "ms": 245.5,
+   "must_contain_found": [
+    "Builds now initialize up to 14s faster",
+    "Janos Szathmary",
+    "Vercel CI now supports public GitHub repositories",
+    "SubQ Savant 1.4"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [
+    "Skip to content"
+   ],
+   "coverage": 1.0,
+   "noise": 0.3333333333333333
+  },
+  {
+   "tool": "firecrawl-local",
+   "fixture_id": "linear-home",
+   "category": "marketing page",
+   "url": "https://linear.app/",
+   "ok": true,
+   "error": "",
+   "chars": 14491,
+   "ms": 600.1,
+   "must_contain_found": [
+    "The product development system for teams and agents",
+    "Reduces noise and restores momentum",
+    "Powering the companies building the future",
+    "Designed for speed"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [
+    "Skip to content"
+   ],
+   "coverage": 1.0,
+   "noise": 0.3333333333333333
+  },
+  {
+   "tool": "firecrawl-local",
+   "fixture_id": "rust-book-ownership",
+   "category": "tutorial with code blocks",
+   "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+   "ok": true,
+   "error": "",
+   "chars": 27834,
+   "ms": 142.5,
+   "must_contain_found": [
+    "govern how a Rust program manages memory",
+    "The Stack and the Heap",
+    "last in, first out",
+    "solid foundation"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [
+    "Keyboard shortcuts"
+   ],
+   "coverage": 1.0,
+   "noise": 0.3333333333333333
+  },
+  {
+   "tool": "firecrawl-local",
+   "fixture_id": "github-rust-release",
+   "category": "release notes",
+   "url": "https://github.com/rust-lang/rust/releases/tag/1.76.0",
+   "ok": true,
+   "error": "",
+   "chars": 7701,
+   "ms": 1017.2,
+   "must_contain_found": [
+    "Rust 1.76.0",
+    "ABI compatibility",
+    "type_name_of_val",
+    "Stabilized APIs"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [
+    "Skip to content"
+   ],
+   "coverage": 1.0,
+   "noise": 0.3333333333333333
+  },
+  {
+   "tool": "firecrawl-local",
+   "fixture_id": "postgres-join",
+   "category": "docs with tables",
+   "url": "https://www.postgresql.org/docs/current/tutorial-join.html",
+   "ok": true,
+   "error": "",
+   "chars": 9186,
+   "ms": 295.7,
+   "must_contain_found": [
+    "join queries",
+    "multiple tables at once",
+    "Hayward",
+    "There is no result row"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [
+    "Supported Versions"
+   ],
+   "coverage": 1.0,
+   "noise": 0.3333333333333333
+  },
+  {
+   "tool": "trafilatura",
+   "fixture_id": "mdn-array-map",
+   "category": "docs (JS reference)",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+   "ok": true,
+   "error": "",
+   "chars": 10183,
+   "ms": 453.0,
+   "must_contain_found": [
+    "creates a new array",
+    "callbackFn",
+    "Mapping an array of numbers",
+    "an array of square roots"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "trafilatura",
+   "fixture_id": "cloudflare-pqc",
+   "category": "engineering blog",
+   "url": "https://blog.cloudflare.com/project-quantum-leap/",
+   "ok": true,
+   "error": "",
+   "chars": 10309,
+   "ms": 446.6,
+   "must_contain_found": [
+    "post-quantum",
+    "Merkle Tree Certificates",
+    "73% of browser-generated connections",
+    "post-quantum by 2029"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "trafilatura",
+   "fixture_id": "bbc-turing",
+   "category": "news article",
+   "url": "https://www.bbc.com/news/technology-18475646",
+   "ok": true,
+   "error": "",
+   "chars": 5923,
+   "ms": 460.8,
+   "must_contain_found": [
+    "thinking machine",
+    "Turing Test",
+    "Noel Sharkey",
+    "conjectures are of great importance"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "trafilatura",
+   "fixture_id": "hn-thread",
+   "category": "forum thread (HN)",
+   "url": "https://news.ycombinator.com/item?id=50744609",
+   "ok": true,
+   "error": "",
+   "chars": 964,
+   "ms": 1356.1,
+   "must_contain_found": [
+    "post-quantum"
+   ],
+   "must_contain_missing": [
+    "hybrid version",
+    "Shor's algorithm",
+    "quantum computers"
+   ],
+   "must_not_contain_found": [
+    "Guidelines",
+    "favorite",
+    "login"
+   ],
+   "coverage": 0.25,
+   "noise": 1.0
+  },
+  {
+   "tool": "trafilatura",
+   "fixture_id": "wikipedia-rust",
+   "category": "encyclopedia (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+   "ok": true,
+   "error": "",
+   "chars": 152071,
+   "ms": 1176.3,
+   "must_contain_found": [
+    "zero-cost abstractions",
+    "ownership and borrowing",
+    "Servo",
+    "garbage collection"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "trafilatura",
+   "fixture_id": "vercel-changelog",
+   "category": "SPA / JS-rendered changelog",
+   "url": "https://vercel.com/changelog",
+   "ok": false,
+   "error": "fetch_url returned no data",
+   "chars": 0,
+   "ms": 397.7,
+   "must_contain_found": [],
+   "must_contain_missing": [
+    "Builds now initialize up to 14s faster",
+    "Janos Szathmary",
+    "Vercel CI now supports public GitHub repositories",
+    "SubQ Savant 1.4"
+   ],
+   "must_not_contain_found": [],
+   "coverage": 0.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "trafilatura",
+   "fixture_id": "linear-home",
+   "category": "marketing page",
+   "url": "https://linear.app/",
+   "ok": true,
+   "error": "",
+   "chars": 3761,
+   "ms": 854.2,
+   "must_contain_found": [
+    "The product development system for teams and agents",
+    "Reduces noise and restores momentum",
+    "Powering the companies building the future",
+    "Designed for speed"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "trafilatura",
+   "fixture_id": "rust-book-ownership",
+   "category": "tutorial with code blocks",
+   "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+   "ok": true,
+   "error": "",
+   "chars": 22710,
+   "ms": 410.1,
+   "must_contain_found": [
+    "govern how a Rust program manages memory",
+    "The Stack and the Heap",
+    "last in, first out",
+    "solid foundation"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "trafilatura",
+   "fixture_id": "github-rust-release",
+   "category": "release notes",
+   "url": "https://github.com/rust-lang/rust/releases/tag/1.76.0",
+   "ok": true,
+   "error": "",
+   "chars": 3769,
+   "ms": 1121.3,
+   "must_contain_found": [
+    "Rust 1.76.0",
+    "ABI compatibility",
+    "type_name_of_val",
+    "Stabilized APIs"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "trafilatura",
+   "fixture_id": "postgres-join",
+   "category": "docs with tables",
+   "url": "https://www.postgresql.org/docs/current/tutorial-join.html",
+   "ok": true,
+   "error": "",
+   "chars": 6325,
+   "ms": 633.6,
+   "must_contain_found": [
+    "join queries",
+    "multiple tables at once",
+    "Hayward",
+    "There is no result row"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "defuddle",
+   "fixture_id": "mdn-array-map",
+   "category": "docs (JS reference)",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+   "ok": true,
+   "error": "",
+   "chars": 10643,
+   "ms": 815.1,
+   "must_contain_found": [
+    "creates a new array",
+    "callbackFn",
+    "Mapping an array of numbers",
+    "an array of square roots"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "defuddle",
+   "fixture_id": "cloudflare-pqc",
+   "category": "engineering blog",
+   "url": "https://blog.cloudflare.com/project-quantum-leap/",
+   "ok": true,
+   "error": "",
+   "chars": 10105,
+   "ms": 1048.3,
+   "must_contain_found": [
+    "post-quantum",
+    "Merkle Tree Certificates",
+    "73% of browser-generated connections",
+    "post-quantum by 2029"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "defuddle",
+   "fixture_id": "bbc-turing",
+   "category": "news article",
+   "url": "https://www.bbc.com/news/technology-18475646",
+   "ok": true,
+   "error": "",
+   "chars": 7577,
+   "ms": 982.0,
+   "must_contain_found": [
+    "thinking machine",
+    "Turing Test",
+    "Noel Sharkey",
+    "conjectures are of great importance"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "defuddle",
+   "fixture_id": "hn-thread",
+   "category": "forum thread (HN)",
+   "url": "https://news.ycombinator.com/item?id=50744609",
+   "ok": false,
+   "error": "Error: Failed to fetch: 419",
+   "chars": 0,
+   "ms": 960.9,
+   "must_contain_found": [],
+   "must_contain_missing": [
+    "hybrid version",
+    "Shor's algorithm",
+    "quantum computers",
+    "post-quantum"
+   ],
+   "must_not_contain_found": [],
+   "coverage": 0.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "defuddle",
+   "fixture_id": "wikipedia-rust",
+   "category": "encyclopedia (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+   "ok": true,
+   "error": "",
+   "chars": 134730,
+   "ms": 3088.0,
+   "must_contain_found": [
+    "zero-cost abstractions",
+    "ownership and borrowing",
+    "Servo",
+    "garbage collection"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "defuddle",
+   "fixture_id": "vercel-changelog",
+   "category": "SPA / JS-rendered changelog",
+   "url": "https://vercel.com/changelog",
+   "ok": true,
+   "error": "",
+   "chars": 2211,
+   "ms": 1008.5,
+   "must_contain_found": [
+    "Builds now initialize up to 14s faster",
+    "Vercel CI now supports public GitHub repositories",
+    "SubQ Savant 1.4"
+   ],
+   "must_contain_missing": [
+    "Janos Szathmary"
+   ],
+   "must_not_contain_found": [],
+   "coverage": 0.75,
+   "noise": 0.0
+  },
+  {
+   "tool": "defuddle",
+   "fixture_id": "linear-home",
+   "category": "marketing page",
+   "url": "https://linear.app/",
+   "ok": true,
+   "error": "",
+   "chars": 7422,
+   "ms": 2012.9,
+   "must_contain_found": [
+    "The product development system for teams and agents",
+    "Reduces noise and restores momentum",
+    "Powering the companies building the future",
+    "Designed for speed"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "defuddle",
+   "fixture_id": "rust-book-ownership",
+   "category": "tutorial with code blocks",
+   "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+   "ok": true,
+   "error": "",
+   "chars": 27572,
+   "ms": 709.8,
+   "must_contain_found": [
+    "govern how a Rust program manages memory",
+    "The Stack and the Heap",
+    "last in, first out",
+    "solid foundation"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "defuddle",
+   "fixture_id": "github-rust-release",
+   "category": "release notes",
+   "url": "https://github.com/rust-lang/rust/releases/tag/1.76.0",
+   "ok": true,
+   "error": "",
+   "chars": 5216,
+   "ms": 1699.3,
+   "must_contain_found": [
+    "ABI compatibility",
+    "type_name_of_val",
+    "Stabilized APIs"
+   ],
+   "must_contain_missing": [
+    "Rust 1.76.0"
+   ],
+   "must_not_contain_found": [],
+   "coverage": 0.75,
+   "noise": 0.0
+  },
+  {
+   "tool": "defuddle",
+   "fixture_id": "postgres-join",
+   "category": "docs with tables",
+   "url": "https://www.postgresql.org/docs/current/tutorial-join.html",
+   "ok": true,
+   "error": "",
+   "chars": 9983,
+   "ms": 837.3,
+   "must_contain_found": [
+    "join queries",
+    "multiple tables at once",
+    "Hayward",
+    "There is no result row"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [
+    "Supported Versions"
+   ],
+   "coverage": 1.0,
+   "noise": 0.3333333333333333
+  },
+  {
+   "tool": "pi-http",
+   "fixture_id": "mdn-array-map",
+   "category": "docs (JS reference)",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+   "ok": true,
+   "error": "",
+   "chars": 11797,
+   "ms": 534.5,
+   "must_contain_found": [
+    "creates a new array",
+    "callbackFn",
+    "Mapping an array of numbers",
+    "an array of square roots"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "pi-http",
+   "fixture_id": "cloudflare-pqc",
+   "category": "engineering blog",
+   "url": "https://blog.cloudflare.com/project-quantum-leap/",
+   "ok": true,
+   "error": "",
+   "chars": 10177,
+   "ms": 556.5,
+   "must_contain_found": [
+    "post-quantum",
+    "Merkle Tree Certificates",
+    "73% of browser-generated connections",
+    "post-quantum by 2029"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "pi-http",
+   "fixture_id": "bbc-turing",
+   "category": "news article",
+   "url": "https://www.bbc.com/news/technology-18475646",
+   "ok": true,
+   "error": "",
+   "chars": 8123,
+   "ms": 627.7,
+   "must_contain_found": [
+    "thinking machine",
+    "Turing Test",
+    "Noel Sharkey",
+    "conjectures are of great importance"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "pi-http",
+   "fixture_id": "hn-thread",
+   "category": "forum thread (HN)",
+   "url": "https://news.ycombinator.com/item?id=50744609",
+   "ok": true,
+   "error": "",
+   "chars": 34330,
+   "ms": 2066.0,
+   "must_contain_found": [
+    "hybrid version",
+    "Shor's algorithm",
+    "quantum computers",
+    "post-quantum"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "pi-http",
+   "fixture_id": "wikipedia-rust",
+   "category": "encyclopedia (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+   "ok": true,
+   "error": "",
+   "chars": 165819,
+   "ms": 1655.1,
+   "must_contain_found": [
+    "zero-cost abstractions",
+    "ownership and borrowing",
+    "Servo",
+    "garbage collection"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "pi-http",
+   "fixture_id": "vercel-changelog",
+   "category": "SPA / JS-rendered changelog",
+   "url": "https://vercel.com/changelog",
+   "ok": true,
+   "error": "",
+   "chars": 1598,
+   "ms": 601.8,
+   "must_contain_found": [
+    "SubQ Savant 1.4"
+   ],
+   "must_contain_missing": [
+    "Builds now initialize up to 14s faster",
+    "Janos Szathmary",
+    "Vercel CI now supports public GitHub repositories"
+   ],
+   "must_not_contain_found": [],
+   "coverage": 0.25,
+   "noise": 0.0
+  },
+  {
+   "tool": "pi-http",
+   "fixture_id": "linear-home",
+   "category": "marketing page",
+   "url": "https://linear.app/",
+   "ok": true,
+   "error": "",
+   "chars": 7657,
+   "ms": 1051.1,
+   "must_contain_found": [
+    "The product development system for teams and agents",
+    "Reduces noise and restores momentum",
+    "Powering the companies building the future",
+    "Designed for speed"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "pi-http",
+   "fixture_id": "rust-book-ownership",
+   "category": "tutorial with code blocks",
+   "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+   "ok": true,
+   "error": "",
+   "chars": 28507,
+   "ms": 476.0,
+   "must_contain_found": [
+    "govern how a Rust program manages memory",
+    "The Stack and the Heap",
+    "last in, first out",
+    "solid foundation"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [
+    "Keyboard shortcuts",
+    "Press S or / to search"
+   ],
+   "coverage": 1.0,
+   "noise": 0.6666666666666666
+  },
+  {
+   "tool": "pi-http",
+   "fixture_id": "github-rust-release",
+   "category": "release notes",
+   "url": "https://github.com/rust-lang/rust/releases/tag/1.76.0",
+   "ok": true,
+   "error": "",
+   "chars": 6301,
+   "ms": 822.4,
+   "must_contain_found": [
+    "ABI compatibility",
+    "type_name_of_val",
+    "Stabilized APIs"
+   ],
+   "must_contain_missing": [
+    "Rust 1.76.0"
+   ],
+   "must_not_contain_found": [],
+   "coverage": 0.75,
+   "noise": 0.0
+  },
+  {
+   "tool": "pi-http",
+   "fixture_id": "postgres-join",
+   "category": "docs with tables",
+   "url": "https://www.postgresql.org/docs/current/tutorial-join.html",
+   "ok": true,
+   "error": "",
+   "chars": 5962,
+   "ms": 731.1,
+   "must_contain_found": [
+    "join queries",
+    "multiple tables at once",
+    "Hayward",
+    "There is no result row"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "jina",
+   "fixture_id": "mdn-array-map",
+   "category": "docs (JS reference)",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+   "ok": true,
+   "error": "",
+   "chars": 10114,
+   "ms": 478.8,
+   "must_contain_found": [
+    "creates a new array",
+    "callbackFn",
+    "Mapping an array of numbers",
+    "an array of square roots"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "jina",
+   "fixture_id": "cloudflare-pqc",
+   "category": "engineering blog",
+   "url": "https://blog.cloudflare.com/project-quantum-leap/",
+   "ok": true,
+   "error": "",
+   "chars": 10215,
+   "ms": 532.4,
+   "must_contain_found": [
+    "post-quantum",
+    "Merkle Tree Certificates",
+    "73% of browser-generated connections",
+    "post-quantum by 2029"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "jina",
+   "fixture_id": "bbc-turing",
+   "category": "news article",
+   "url": "https://www.bbc.com/news/technology-18475646",
+   "ok": true,
+   "error": "",
+   "chars": 8295,
+   "ms": 6879.4,
+   "must_contain_found": [
+    "thinking machine",
+    "Turing Test",
+    "Noel Sharkey",
+    "conjectures are of great importance"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "jina",
+   "fixture_id": "hn-thread",
+   "category": "forum thread (HN)",
+   "url": "https://news.ycombinator.com/item?id=50744609",
+   "ok": true,
+   "error": "",
+   "chars": 27944,
+   "ms": 866.3,
+   "must_contain_found": [
+    "hybrid version",
+    "Shor's algorithm",
+    "quantum computers",
+    "post-quantum"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "jina",
+   "fixture_id": "wikipedia-rust",
+   "category": "encyclopedia (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+   "ok": true,
+   "error": "",
+   "chars": 206131,
+   "ms": 1458.6,
+   "must_contain_found": [
+    "zero-cost abstractions",
+    "ownership and borrowing",
+    "Servo",
+    "garbage collection"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "jina",
+   "fixture_id": "vercel-changelog",
+   "category": "SPA / JS-rendered changelog",
+   "url": "https://vercel.com/changelog",
+   "ok": true,
+   "error": "",
+   "chars": 14711,
+   "ms": 508.8,
+   "must_contain_found": [
+    "Builds now initialize up to 14s faster",
+    "Janos Szathmary",
+    "Vercel CI now supports public GitHub repositories",
+    "SubQ Savant 1.4"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [
+    "Skip to content",
+    "Log In",
+    "Sign Up"
+   ],
+   "coverage": 1.0,
+   "noise": 1.0
+  },
+  {
+   "tool": "jina",
+   "fixture_id": "linear-home",
+   "category": "marketing page",
+   "url": "https://linear.app/",
+   "ok": true,
+   "error": "",
+   "chars": 7753,
+   "ms": 617.8,
+   "must_contain_found": [
+    "The product development system for teams and agents",
+    "Reduces noise and restores momentum",
+    "Powering the companies building the future",
+    "Designed for speed"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "jina",
+   "fixture_id": "rust-book-ownership",
+   "category": "tutorial with code blocks",
+   "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+   "ok": true,
+   "error": "",
+   "chars": 43997,
+   "ms": 481.7,
+   "must_contain_found": [
+    "govern how a Rust program manages memory",
+    "The Stack and the Heap",
+    "last in, first out",
+    "solid foundation"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [
+    "Keyboard shortcuts",
+    "Press S or / to search"
+   ],
+   "coverage": 1.0,
+   "noise": 0.6666666666666666
+  },
+  {
+   "tool": "jina",
+   "fixture_id": "github-rust-release",
+   "category": "release notes",
+   "url": "https://github.com/rust-lang/rust/releases/tag/1.76.0",
+   "ok": true,
+   "error": "",
+   "chars": 18471,
+   "ms": 470.0,
+   "must_contain_found": [
+    "Rust 1.76.0",
+    "ABI compatibility",
+    "type_name_of_val",
+    "Stabilized APIs"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  },
+  {
+   "tool": "jina",
+   "fixture_id": "postgres-join",
+   "category": "docs with tables",
+   "url": "https://www.postgresql.org/docs/current/tutorial-join.html",
+   "ok": true,
+   "error": "",
+   "chars": 6201,
+   "ms": 677.0,
+   "must_contain_found": [
+    "join queries",
+    "multiple tables at once",
+    "Hayward",
+    "There is no result row"
+   ],
+   "must_contain_missing": [],
+   "must_not_contain_found": [],
+   "coverage": 1.0,
+   "noise": 0.0
+  }
+ ],
+ "aggregates": {
+  "fixtures": 10,
+  "tools": {
+   "marrow": {
+    "runs": 10,
+    "failures": 0,
+    "coverage": 0.9,
+    "noise": 0.0,
+    "median_ms": 281.65,
+    "p90_ms": 565.7,
+    "mean_chars": 32488,
+    "per_fixture": {
+     "mdn-array-map": {
+      "tool": "marrow",
+      "fixture_id": "mdn-array-map",
+      "category": "docs (JS reference)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+      "ok": true,
+      "error": "",
+      "chars": 11776,
+      "ms": 514.7,
+      "must_contain_found": [
+       "creates a new array",
+       "callbackFn",
+       "Mapping an array of numbers",
+       "an array of square roots"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "cloudflare-pqc": {
+      "tool": "marrow",
+      "fixture_id": "cloudflare-pqc",
+      "category": "engineering blog",
+      "url": "https://blog.cloudflare.com/project-quantum-leap/",
+      "ok": true,
+      "error": "",
+      "chars": 10073,
+      "ms": 252.9,
+      "must_contain_found": [
+       "post-quantum",
+       "Merkle Tree Certificates",
+       "73% of browser-generated connections",
+       "post-quantum by 2029"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "bbc-turing": {
+      "tool": "marrow",
+      "fixture_id": "bbc-turing",
+      "category": "news article",
+      "url": "https://www.bbc.com/news/technology-18475646",
+      "ok": true,
+      "error": "",
+      "chars": 8061,
+      "ms": 278.2,
+      "must_contain_found": [
+       "thinking machine",
+       "Turing Test",
+       "Noel Sharkey",
+       "conjectures are of great importance"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "hn-thread": {
+      "tool": "marrow",
+      "fixture_id": "hn-thread",
+      "category": "forum thread (HN)",
+      "url": "https://news.ycombinator.com/item?id=50744609",
+      "ok": true,
+      "error": "",
+      "chars": 50006,
+      "ms": 1657.3,
+      "must_contain_found": [
+       "hybrid version",
+       "Shor's algorithm",
+       "quantum computers",
+       "post-quantum"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "wikipedia-rust": {
+      "tool": "marrow",
+      "fixture_id": "wikipedia-rust",
+      "category": "encyclopedia (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+      "ok": true,
+      "error": "",
+      "chars": 196075,
+      "ms": 502.0,
+      "must_contain_found": [
+       "zero-cost abstractions",
+       "ownership and borrowing",
+       "Servo",
+       "garbage collection"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "vercel-changelog": {
+      "tool": "marrow",
+      "fixture_id": "vercel-changelog",
+      "category": "SPA / JS-rendered changelog",
+      "url": "https://vercel.com/changelog",
+      "ok": true,
+      "error": "",
+      "chars": 1353,
+      "ms": 238.5,
+      "must_contain_found": [
+       "SubQ Savant 1.4"
+      ],
+      "must_contain_missing": [
+       "Builds now initialize up to 14s faster",
+       "Janos Szathmary",
+       "Vercel CI now supports public GitHub repositories"
+      ],
+      "must_not_contain_found": [],
+      "coverage": 0.25,
+      "noise": 0.0
+     },
+     "linear-home": {
+      "tool": "marrow",
+      "fixture_id": "linear-home",
+      "category": "marketing page",
+      "url": "https://linear.app/",
+      "ok": true,
+      "error": "",
+      "chars": 7480,
+      "ms": 565.7,
+      "must_contain_found": [
+       "The product development system for teams and agents",
+       "Reduces noise and restores momentum",
+       "Powering the companies building the future",
+       "Designed for speed"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "rust-book-ownership": {
+      "tool": "marrow",
+      "fixture_id": "rust-book-ownership",
+      "category": "tutorial with code blocks",
+      "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+      "ok": true,
+      "error": "",
+      "chars": 27920,
+      "ms": 169.0,
+      "must_contain_found": [
+       "govern how a Rust program manages memory",
+       "The Stack and the Heap",
+       "last in, first out",
+       "solid foundation"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "github-rust-release": {
+      "tool": "marrow",
+      "fixture_id": "github-rust-release",
+      "category": "release notes",
+      "url": "https://github.com/rust-lang/rust/releases/tag/1.76.0",
+      "ok": true,
+      "error": "",
+      "chars": 6202,
+      "ms": 285.1,
+      "must_contain_found": [
+       "ABI compatibility",
+       "type_name_of_val",
+       "Stabilized APIs"
+      ],
+      "must_contain_missing": [
+       "Rust 1.76.0"
+      ],
+      "must_not_contain_found": [],
+      "coverage": 0.75,
+      "noise": 0.0
+     },
+     "postgres-join": {
+      "tool": "marrow",
+      "fixture_id": "postgres-join",
+      "category": "docs with tables",
+      "url": "https://www.postgresql.org/docs/current/tutorial-join.html",
+      "ok": true,
+      "error": "",
+      "chars": 5929,
+      "ms": 213.6,
+      "must_contain_found": [
+       "join queries",
+       "multiple tables at once",
+       "Hayward",
+       "There is no result row"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     }
+    }
+   },
+   "firecrawl-local": {
+    "runs": 10,
+    "failures": 0,
+    "coverage": 1.0,
+    "noise": 0.3333333333333333,
+    "median_ms": 270.6,
+    "p90_ms": 969.8,
+    "mean_chars": 40273,
+    "per_fixture": {
+     "mdn-array-map": {
+      "tool": "firecrawl-local",
+      "fixture_id": "mdn-array-map",
+      "category": "docs (JS reference)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+      "ok": true,
+      "error": "",
+      "chars": 15694,
+      "ms": 134.8,
+      "must_contain_found": [
+       "creates a new array",
+       "callbackFn",
+       "Mapping an array of numbers",
+       "an array of square roots"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [
+       "Skip to main content"
+      ],
+      "coverage": 1.0,
+      "noise": 0.3333333333333333
+     },
+     "cloudflare-pqc": {
+      "tool": "firecrawl-local",
+      "fixture_id": "cloudflare-pqc",
+      "category": "engineering blog",
+      "url": "https://blog.cloudflare.com/project-quantum-leap/",
+      "ok": true,
+      "error": "",
+      "chars": 11352,
+      "ms": 184.6,
+      "must_contain_found": [
+       "post-quantum",
+       "Merkle Tree Certificates",
+       "73% of browser-generated connections",
+       "post-quantum by 2029"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [
+       "Skip to content"
+      ],
+      "coverage": 1.0,
+      "noise": 0.3333333333333333
+     },
+     "bbc-turing": {
+      "tool": "firecrawl-local",
+      "fixture_id": "bbc-turing",
+      "category": "news article",
+      "url": "https://www.bbc.com/news/technology-18475646",
+      "ok": true,
+      "error": "",
+      "chars": 9165,
+      "ms": 224.2,
+      "must_contain_found": [
+       "thinking machine",
+       "Turing Test",
+       "Noel Sharkey",
+       "conjectures are of great importance"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "hn-thread": {
+      "tool": "firecrawl-local",
+      "fixture_id": "hn-thread",
+      "category": "forum thread (HN)",
+      "url": "https://news.ycombinator.com/item?id=50744609",
+      "ok": true,
+      "error": "",
+      "chars": 95440,
+      "ms": 969.8,
+      "must_contain_found": [
+       "hybrid version",
+       "Shor's algorithm",
+       "quantum computers",
+       "post-quantum"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [
+       "Guidelines",
+       "login"
+      ],
+      "coverage": 1.0,
+      "noise": 0.6666666666666666
+     },
+     "wikipedia-rust": {
+      "tool": "firecrawl-local",
+      "fixture_id": "wikipedia-rust",
+      "category": "encyclopedia (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+      "ok": true,
+      "error": "",
+      "chars": 206866,
+      "ms": 544.9,
+      "must_contain_found": [
+       "zero-cost abstractions",
+       "ownership and borrowing",
+       "Servo",
+       "garbage collection"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [
+       "Jump to content"
+      ],
+      "coverage": 1.0,
+      "noise": 0.3333333333333333
+     },
+     "vercel-changelog": {
+      "tool": "firecrawl-local",
+      "fixture_id": "vercel-changelog",
+      "category": "SPA / JS-rendered changelog",
+      "url": "https://vercel.com/changelog",
+      "ok": true,
+      "error": "",
+      "chars": 5003,
+      "ms": 245.5,
+      "must_contain_found": [
+       "Builds now initialize up to 14s faster",
+       "Janos Szathmary",
+       "Vercel CI now supports public GitHub repositories",
+       "SubQ Savant 1.4"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [
+       "Skip to content"
+      ],
+      "coverage": 1.0,
+      "noise": 0.3333333333333333
+     },
+     "linear-home": {
+      "tool": "firecrawl-local",
+      "fixture_id": "linear-home",
+      "category": "marketing page",
+      "url": "https://linear.app/",
+      "ok": true,
+      "error": "",
+      "chars": 14491,
+      "ms": 600.1,
+      "must_contain_found": [
+       "The product development system for teams and agents",
+       "Reduces noise and restores momentum",
+       "Powering the companies building the future",
+       "Designed for speed"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [
+       "Skip to content"
+      ],
+      "coverage": 1.0,
+      "noise": 0.3333333333333333
+     },
+     "rust-book-ownership": {
+      "tool": "firecrawl-local",
+      "fixture_id": "rust-book-ownership",
+      "category": "tutorial with code blocks",
+      "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+      "ok": true,
+      "error": "",
+      "chars": 27834,
+      "ms": 142.5,
+      "must_contain_found": [
+       "govern how a Rust program manages memory",
+       "The Stack and the Heap",
+       "last in, first out",
+       "solid foundation"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [
+       "Keyboard shortcuts"
+      ],
+      "coverage": 1.0,
+      "noise": 0.3333333333333333
+     },
+     "github-rust-release": {
+      "tool": "firecrawl-local",
+      "fixture_id": "github-rust-release",
+      "category": "release notes",
+      "url": "https://github.com/rust-lang/rust/releases/tag/1.76.0",
+      "ok": true,
+      "error": "",
+      "chars": 7701,
+      "ms": 1017.2,
+      "must_contain_found": [
+       "Rust 1.76.0",
+       "ABI compatibility",
+       "type_name_of_val",
+       "Stabilized APIs"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [
+       "Skip to content"
+      ],
+      "coverage": 1.0,
+      "noise": 0.3333333333333333
+     },
+     "postgres-join": {
+      "tool": "firecrawl-local",
+      "fixture_id": "postgres-join",
+      "category": "docs with tables",
+      "url": "https://www.postgresql.org/docs/current/tutorial-join.html",
+      "ok": true,
+      "error": "",
+      "chars": 9186,
+      "ms": 295.7,
+      "must_contain_found": [
+       "join queries",
+       "multiple tables at once",
+       "Hayward",
+       "There is no result row"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [
+       "Supported Versions"
+      ],
+      "coverage": 1.0,
+      "noise": 0.3333333333333333
+     }
+    }
+   },
+   "trafilatura": {
+    "runs": 10,
+    "failures": 1,
+    "coverage": 0.825,
+    "noise": 0.1,
+    "median_ms": 633.6,
+    "p90_ms": 1356.1,
+    "mean_chars": 24002,
+    "per_fixture": {
+     "mdn-array-map": {
+      "tool": "trafilatura",
+      "fixture_id": "mdn-array-map",
+      "category": "docs (JS reference)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+      "ok": true,
+      "error": "",
+      "chars": 10183,
+      "ms": 453.0,
+      "must_contain_found": [
+       "creates a new array",
+       "callbackFn",
+       "Mapping an array of numbers",
+       "an array of square roots"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "cloudflare-pqc": {
+      "tool": "trafilatura",
+      "fixture_id": "cloudflare-pqc",
+      "category": "engineering blog",
+      "url": "https://blog.cloudflare.com/project-quantum-leap/",
+      "ok": true,
+      "error": "",
+      "chars": 10309,
+      "ms": 446.6,
+      "must_contain_found": [
+       "post-quantum",
+       "Merkle Tree Certificates",
+       "73% of browser-generated connections",
+       "post-quantum by 2029"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "bbc-turing": {
+      "tool": "trafilatura",
+      "fixture_id": "bbc-turing",
+      "category": "news article",
+      "url": "https://www.bbc.com/news/technology-18475646",
+      "ok": true,
+      "error": "",
+      "chars": 5923,
+      "ms": 460.8,
+      "must_contain_found": [
+       "thinking machine",
+       "Turing Test",
+       "Noel Sharkey",
+       "conjectures are of great importance"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "hn-thread": {
+      "tool": "trafilatura",
+      "fixture_id": "hn-thread",
+      "category": "forum thread (HN)",
+      "url": "https://news.ycombinator.com/item?id=50744609",
+      "ok": true,
+      "error": "",
+      "chars": 964,
+      "ms": 1356.1,
+      "must_contain_found": [
+       "post-quantum"
+      ],
+      "must_contain_missing": [
+       "hybrid version",
+       "Shor's algorithm",
+       "quantum computers"
+      ],
+      "must_not_contain_found": [
+       "Guidelines",
+       "favorite",
+       "login"
+      ],
+      "coverage": 0.25,
+      "noise": 1.0
+     },
+     "wikipedia-rust": {
+      "tool": "trafilatura",
+      "fixture_id": "wikipedia-rust",
+      "category": "encyclopedia (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+      "ok": true,
+      "error": "",
+      "chars": 152071,
+      "ms": 1176.3,
+      "must_contain_found": [
+       "zero-cost abstractions",
+       "ownership and borrowing",
+       "Servo",
+       "garbage collection"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "vercel-changelog": {
+      "tool": "trafilatura",
+      "fixture_id": "vercel-changelog",
+      "category": "SPA / JS-rendered changelog",
+      "url": "https://vercel.com/changelog",
+      "ok": false,
+      "error": "fetch_url returned no data",
+      "chars": 0,
+      "ms": 397.7,
+      "must_contain_found": [],
+      "must_contain_missing": [
+       "Builds now initialize up to 14s faster",
+       "Janos Szathmary",
+       "Vercel CI now supports public GitHub repositories",
+       "SubQ Savant 1.4"
+      ],
+      "must_not_contain_found": [],
+      "coverage": 0.0,
+      "noise": 0.0
+     },
+     "linear-home": {
+      "tool": "trafilatura",
+      "fixture_id": "linear-home",
+      "category": "marketing page",
+      "url": "https://linear.app/",
+      "ok": true,
+      "error": "",
+      "chars": 3761,
+      "ms": 854.2,
+      "must_contain_found": [
+       "The product development system for teams and agents",
+       "Reduces noise and restores momentum",
+       "Powering the companies building the future",
+       "Designed for speed"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "rust-book-ownership": {
+      "tool": "trafilatura",
+      "fixture_id": "rust-book-ownership",
+      "category": "tutorial with code blocks",
+      "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+      "ok": true,
+      "error": "",
+      "chars": 22710,
+      "ms": 410.1,
+      "must_contain_found": [
+       "govern how a Rust program manages memory",
+       "The Stack and the Heap",
+       "last in, first out",
+       "solid foundation"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "github-rust-release": {
+      "tool": "trafilatura",
+      "fixture_id": "github-rust-release",
+      "category": "release notes",
+      "url": "https://github.com/rust-lang/rust/releases/tag/1.76.0",
+      "ok": true,
+      "error": "",
+      "chars": 3769,
+      "ms": 1121.3,
+      "must_contain_found": [
+       "Rust 1.76.0",
+       "ABI compatibility",
+       "type_name_of_val",
+       "Stabilized APIs"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "postgres-join": {
+      "tool": "trafilatura",
+      "fixture_id": "postgres-join",
+      "category": "docs with tables",
+      "url": "https://www.postgresql.org/docs/current/tutorial-join.html",
+      "ok": true,
+      "error": "",
+      "chars": 6325,
+      "ms": 633.6,
+      "must_contain_found": [
+       "join queries",
+       "multiple tables at once",
+       "Hayward",
+       "There is no result row"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     }
+    }
+   },
+   "defuddle": {
+    "runs": 10,
+    "failures": 1,
+    "coverage": 0.85,
+    "noise": 0.03333333333333333,
+    "median_ms": 1008.5,
+    "p90_ms": 3088.0,
+    "mean_chars": 23940,
+    "per_fixture": {
+     "mdn-array-map": {
+      "tool": "defuddle",
+      "fixture_id": "mdn-array-map",
+      "category": "docs (JS reference)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+      "ok": true,
+      "error": "",
+      "chars": 10643,
+      "ms": 815.1,
+      "must_contain_found": [
+       "creates a new array",
+       "callbackFn",
+       "Mapping an array of numbers",
+       "an array of square roots"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "cloudflare-pqc": {
+      "tool": "defuddle",
+      "fixture_id": "cloudflare-pqc",
+      "category": "engineering blog",
+      "url": "https://blog.cloudflare.com/project-quantum-leap/",
+      "ok": true,
+      "error": "",
+      "chars": 10105,
+      "ms": 1048.3,
+      "must_contain_found": [
+       "post-quantum",
+       "Merkle Tree Certificates",
+       "73% of browser-generated connections",
+       "post-quantum by 2029"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "bbc-turing": {
+      "tool": "defuddle",
+      "fixture_id": "bbc-turing",
+      "category": "news article",
+      "url": "https://www.bbc.com/news/technology-18475646",
+      "ok": true,
+      "error": "",
+      "chars": 7577,
+      "ms": 982.0,
+      "must_contain_found": [
+       "thinking machine",
+       "Turing Test",
+       "Noel Sharkey",
+       "conjectures are of great importance"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "hn-thread": {
+      "tool": "defuddle",
+      "fixture_id": "hn-thread",
+      "category": "forum thread (HN)",
+      "url": "https://news.ycombinator.com/item?id=50744609",
+      "ok": false,
+      "error": "Error: Failed to fetch: 419",
+      "chars": 0,
+      "ms": 960.9,
+      "must_contain_found": [],
+      "must_contain_missing": [
+       "hybrid version",
+       "Shor's algorithm",
+       "quantum computers",
+       "post-quantum"
+      ],
+      "must_not_contain_found": [],
+      "coverage": 0.0,
+      "noise": 0.0
+     },
+     "wikipedia-rust": {
+      "tool": "defuddle",
+      "fixture_id": "wikipedia-rust",
+      "category": "encyclopedia (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+      "ok": true,
+      "error": "",
+      "chars": 134730,
+      "ms": 3088.0,
+      "must_contain_found": [
+       "zero-cost abstractions",
+       "ownership and borrowing",
+       "Servo",
+       "garbage collection"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "vercel-changelog": {
+      "tool": "defuddle",
+      "fixture_id": "vercel-changelog",
+      "category": "SPA / JS-rendered changelog",
+      "url": "https://vercel.com/changelog",
+      "ok": true,
+      "error": "",
+      "chars": 2211,
+      "ms": 1008.5,
+      "must_contain_found": [
+       "Builds now initialize up to 14s faster",
+       "Vercel CI now supports public GitHub repositories",
+       "SubQ Savant 1.4"
+      ],
+      "must_contain_missing": [
+       "Janos Szathmary"
+      ],
+      "must_not_contain_found": [],
+      "coverage": 0.75,
+      "noise": 0.0
+     },
+     "linear-home": {
+      "tool": "defuddle",
+      "fixture_id": "linear-home",
+      "category": "marketing page",
+      "url": "https://linear.app/",
+      "ok": true,
+      "error": "",
+      "chars": 7422,
+      "ms": 2012.9,
+      "must_contain_found": [
+       "The product development system for teams and agents",
+       "Reduces noise and restores momentum",
+       "Powering the companies building the future",
+       "Designed for speed"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "rust-book-ownership": {
+      "tool": "defuddle",
+      "fixture_id": "rust-book-ownership",
+      "category": "tutorial with code blocks",
+      "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+      "ok": true,
+      "error": "",
+      "chars": 27572,
+      "ms": 709.8,
+      "must_contain_found": [
+       "govern how a Rust program manages memory",
+       "The Stack and the Heap",
+       "last in, first out",
+       "solid foundation"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "github-rust-release": {
+      "tool": "defuddle",
+      "fixture_id": "github-rust-release",
+      "category": "release notes",
+      "url": "https://github.com/rust-lang/rust/releases/tag/1.76.0",
+      "ok": true,
+      "error": "",
+      "chars": 5216,
+      "ms": 1699.3,
+      "must_contain_found": [
+       "ABI compatibility",
+       "type_name_of_val",
+       "Stabilized APIs"
+      ],
+      "must_contain_missing": [
+       "Rust 1.76.0"
+      ],
+      "must_not_contain_found": [],
+      "coverage": 0.75,
+      "noise": 0.0
+     },
+     "postgres-join": {
+      "tool": "defuddle",
+      "fixture_id": "postgres-join",
+      "category": "docs with tables",
+      "url": "https://www.postgresql.org/docs/current/tutorial-join.html",
+      "ok": true,
+      "error": "",
+      "chars": 9983,
+      "ms": 837.3,
+      "must_contain_found": [
+       "join queries",
+       "multiple tables at once",
+       "Hayward",
+       "There is no result row"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [
+       "Supported Versions"
+      ],
+      "coverage": 1.0,
+      "noise": 0.3333333333333333
+     }
+    }
+   },
+   "pi-http": {
+    "runs": 10,
+    "failures": 0,
+    "coverage": 0.9,
+    "noise": 0.06666666666666667,
+    "median_ms": 679.4000000000001,
+    "p90_ms": 1655.1,
+    "mean_chars": 28027,
+    "per_fixture": {
+     "mdn-array-map": {
+      "tool": "pi-http",
+      "fixture_id": "mdn-array-map",
+      "category": "docs (JS reference)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+      "ok": true,
+      "error": "",
+      "chars": 11797,
+      "ms": 534.5,
+      "must_contain_found": [
+       "creates a new array",
+       "callbackFn",
+       "Mapping an array of numbers",
+       "an array of square roots"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "cloudflare-pqc": {
+      "tool": "pi-http",
+      "fixture_id": "cloudflare-pqc",
+      "category": "engineering blog",
+      "url": "https://blog.cloudflare.com/project-quantum-leap/",
+      "ok": true,
+      "error": "",
+      "chars": 10177,
+      "ms": 556.5,
+      "must_contain_found": [
+       "post-quantum",
+       "Merkle Tree Certificates",
+       "73% of browser-generated connections",
+       "post-quantum by 2029"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "bbc-turing": {
+      "tool": "pi-http",
+      "fixture_id": "bbc-turing",
+      "category": "news article",
+      "url": "https://www.bbc.com/news/technology-18475646",
+      "ok": true,
+      "error": "",
+      "chars": 8123,
+      "ms": 627.7,
+      "must_contain_found": [
+       "thinking machine",
+       "Turing Test",
+       "Noel Sharkey",
+       "conjectures are of great importance"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "hn-thread": {
+      "tool": "pi-http",
+      "fixture_id": "hn-thread",
+      "category": "forum thread (HN)",
+      "url": "https://news.ycombinator.com/item?id=50744609",
+      "ok": true,
+      "error": "",
+      "chars": 34330,
+      "ms": 2066.0,
+      "must_contain_found": [
+       "hybrid version",
+       "Shor's algorithm",
+       "quantum computers",
+       "post-quantum"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "wikipedia-rust": {
+      "tool": "pi-http",
+      "fixture_id": "wikipedia-rust",
+      "category": "encyclopedia (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+      "ok": true,
+      "error": "",
+      "chars": 165819,
+      "ms": 1655.1,
+      "must_contain_found": [
+       "zero-cost abstractions",
+       "ownership and borrowing",
+       "Servo",
+       "garbage collection"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "vercel-changelog": {
+      "tool": "pi-http",
+      "fixture_id": "vercel-changelog",
+      "category": "SPA / JS-rendered changelog",
+      "url": "https://vercel.com/changelog",
+      "ok": true,
+      "error": "",
+      "chars": 1598,
+      "ms": 601.8,
+      "must_contain_found": [
+       "SubQ Savant 1.4"
+      ],
+      "must_contain_missing": [
+       "Builds now initialize up to 14s faster",
+       "Janos Szathmary",
+       "Vercel CI now supports public GitHub repositories"
+      ],
+      "must_not_contain_found": [],
+      "coverage": 0.25,
+      "noise": 0.0
+     },
+     "linear-home": {
+      "tool": "pi-http",
+      "fixture_id": "linear-home",
+      "category": "marketing page",
+      "url": "https://linear.app/",
+      "ok": true,
+      "error": "",
+      "chars": 7657,
+      "ms": 1051.1,
+      "must_contain_found": [
+       "The product development system for teams and agents",
+       "Reduces noise and restores momentum",
+       "Powering the companies building the future",
+       "Designed for speed"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "rust-book-ownership": {
+      "tool": "pi-http",
+      "fixture_id": "rust-book-ownership",
+      "category": "tutorial with code blocks",
+      "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+      "ok": true,
+      "error": "",
+      "chars": 28507,
+      "ms": 476.0,
+      "must_contain_found": [
+       "govern how a Rust program manages memory",
+       "The Stack and the Heap",
+       "last in, first out",
+       "solid foundation"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [
+       "Keyboard shortcuts",
+       "Press S or / to search"
+      ],
+      "coverage": 1.0,
+      "noise": 0.6666666666666666
+     },
+     "github-rust-release": {
+      "tool": "pi-http",
+      "fixture_id": "github-rust-release",
+      "category": "release notes",
+      "url": "https://github.com/rust-lang/rust/releases/tag/1.76.0",
+      "ok": true,
+      "error": "",
+      "chars": 6301,
+      "ms": 822.4,
+      "must_contain_found": [
+       "ABI compatibility",
+       "type_name_of_val",
+       "Stabilized APIs"
+      ],
+      "must_contain_missing": [
+       "Rust 1.76.0"
+      ],
+      "must_not_contain_found": [],
+      "coverage": 0.75,
+      "noise": 0.0
+     },
+     "postgres-join": {
+      "tool": "pi-http",
+      "fixture_id": "postgres-join",
+      "category": "docs with tables",
+      "url": "https://www.postgresql.org/docs/current/tutorial-join.html",
+      "ok": true,
+      "error": "",
+      "chars": 5962,
+      "ms": 731.1,
+      "must_contain_found": [
+       "join queries",
+       "multiple tables at once",
+       "Hayward",
+       "There is no result row"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     }
+    }
+   },
+   "jina": {
+    "runs": 10,
+    "failures": 0,
+    "coverage": 1.0,
+    "noise": 0.16666666666666666,
+    "median_ms": 575.0999999999999,
+    "p90_ms": 1458.6,
+    "mean_chars": 35383,
+    "per_fixture": {
+     "mdn-array-map": {
+      "tool": "jina",
+      "fixture_id": "mdn-array-map",
+      "category": "docs (JS reference)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+      "ok": true,
+      "error": "",
+      "chars": 10114,
+      "ms": 478.8,
+      "must_contain_found": [
+       "creates a new array",
+       "callbackFn",
+       "Mapping an array of numbers",
+       "an array of square roots"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "cloudflare-pqc": {
+      "tool": "jina",
+      "fixture_id": "cloudflare-pqc",
+      "category": "engineering blog",
+      "url": "https://blog.cloudflare.com/project-quantum-leap/",
+      "ok": true,
+      "error": "",
+      "chars": 10215,
+      "ms": 532.4,
+      "must_contain_found": [
+       "post-quantum",
+       "Merkle Tree Certificates",
+       "73% of browser-generated connections",
+       "post-quantum by 2029"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "bbc-turing": {
+      "tool": "jina",
+      "fixture_id": "bbc-turing",
+      "category": "news article",
+      "url": "https://www.bbc.com/news/technology-18475646",
+      "ok": true,
+      "error": "",
+      "chars": 8295,
+      "ms": 6879.4,
+      "must_contain_found": [
+       "thinking machine",
+       "Turing Test",
+       "Noel Sharkey",
+       "conjectures are of great importance"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "hn-thread": {
+      "tool": "jina",
+      "fixture_id": "hn-thread",
+      "category": "forum thread (HN)",
+      "url": "https://news.ycombinator.com/item?id=50744609",
+      "ok": true,
+      "error": "",
+      "chars": 27944,
+      "ms": 866.3,
+      "must_contain_found": [
+       "hybrid version",
+       "Shor's algorithm",
+       "quantum computers",
+       "post-quantum"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "wikipedia-rust": {
+      "tool": "jina",
+      "fixture_id": "wikipedia-rust",
+      "category": "encyclopedia (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+      "ok": true,
+      "error": "",
+      "chars": 206131,
+      "ms": 1458.6,
+      "must_contain_found": [
+       "zero-cost abstractions",
+       "ownership and borrowing",
+       "Servo",
+       "garbage collection"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "vercel-changelog": {
+      "tool": "jina",
+      "fixture_id": "vercel-changelog",
+      "category": "SPA / JS-rendered changelog",
+      "url": "https://vercel.com/changelog",
+      "ok": true,
+      "error": "",
+      "chars": 14711,
+      "ms": 508.8,
+      "must_contain_found": [
+       "Builds now initialize up to 14s faster",
+       "Janos Szathmary",
+       "Vercel CI now supports public GitHub repositories",
+       "SubQ Savant 1.4"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [
+       "Skip to content",
+       "Log In",
+       "Sign Up"
+      ],
+      "coverage": 1.0,
+      "noise": 1.0
+     },
+     "linear-home": {
+      "tool": "jina",
+      "fixture_id": "linear-home",
+      "category": "marketing page",
+      "url": "https://linear.app/",
+      "ok": true,
+      "error": "",
+      "chars": 7753,
+      "ms": 617.8,
+      "must_contain_found": [
+       "The product development system for teams and agents",
+       "Reduces noise and restores momentum",
+       "Powering the companies building the future",
+       "Designed for speed"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "rust-book-ownership": {
+      "tool": "jina",
+      "fixture_id": "rust-book-ownership",
+      "category": "tutorial with code blocks",
+      "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+      "ok": true,
+      "error": "",
+      "chars": 43997,
+      "ms": 481.7,
+      "must_contain_found": [
+       "govern how a Rust program manages memory",
+       "The Stack and the Heap",
+       "last in, first out",
+       "solid foundation"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [
+       "Keyboard shortcuts",
+       "Press S or / to search"
+      ],
+      "coverage": 1.0,
+      "noise": 0.6666666666666666
+     },
+     "github-rust-release": {
+      "tool": "jina",
+      "fixture_id": "github-rust-release",
+      "category": "release notes",
+      "url": "https://github.com/rust-lang/rust/releases/tag/1.76.0",
+      "ok": true,
+      "error": "",
+      "chars": 18471,
+      "ms": 470.0,
+      "must_contain_found": [
+       "Rust 1.76.0",
+       "ABI compatibility",
+       "type_name_of_val",
+       "Stabilized APIs"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     },
+     "postgres-join": {
+      "tool": "jina",
+      "fixture_id": "postgres-join",
+      "category": "docs with tables",
+      "url": "https://www.postgresql.org/docs/current/tutorial-join.html",
+      "ok": true,
+      "error": "",
+      "chars": 6201,
+      "ms": 677.0,
+      "must_contain_found": [
+       "join queries",
+       "multiple tables at once",
+       "Hayward",
+       "There is no result row"
+      ],
+      "must_contain_missing": [],
+      "must_not_contain_found": [],
+      "coverage": 1.0,
+      "noise": 0.0
+     }
+    }
+   }
+  }
+ }
+}

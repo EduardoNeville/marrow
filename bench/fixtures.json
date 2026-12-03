@@ -1,0 +1,94 @@
+{
+  "fixtures": [
+    {
+      "id": "mdn-array-map",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+      "category": "docs (JS reference)",
+      "js_rendered": false,
+      "must_contain": ["creates a new array", "callbackFn", "Mapping an array of numbers", "an array of square roots"],
+      "must_not_contain": ["Skip to main content", "Advertise with us", "Remember language"],
+      "notes": "Server-rendered docs page with a large sidebar navigation tree."
+    },
+    {
+      "id": "cloudflare-pqc",
+      "url": "https://blog.cloudflare.com/project-quantum-leap/",
+      "category": "engineering blog",
+      "js_rendered": false,
+      "must_contain": ["post-quantum", "Merkle Tree Certificates", "73% of browser-generated connections", "post-quantum by 2029"],
+      "must_not_contain": ["Skip to content", "Contact Sales", "Newsletter"],
+      "notes": "Blog post buried under a tag cloud that lists thousands of tags in the raw HTML."
+    },
+    {
+      "id": "bbc-turing",
+      "url": "https://www.bbc.com/news/technology-18475646",
+      "category": "news article",
+      "js_rendered": false,
+      "must_contain": ["thinking machine", "Turing Test", "Noel Sharkey", "conjectures are of great importance"],
+      "must_not_contain": ["Skip to content", "Privacy Policy", "Newsletter"],
+      "notes": "Long-lived BBC feature story with consent banner and cross-promo rails."
+    },
+    {
+      "id": "hn-thread",
+      "url": "https://news.ycombinator.com/item?id=50744609",
+      "category": "forum thread (HN)",
+      "js_rendered": false,
+      "must_contain": ["hybrid version", "Shor's algorithm", "quantum computers", "post-quantum"],
+      "must_not_contain": ["Guidelines", "favorite", "login"],
+      "notes": "HN discussion page: the value is in nested comments, not in a single article body."
+    },
+    {
+      "id": "wikipedia-rust",
+      "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+      "category": "encyclopedia (Wikipedia)",
+      "js_rendered": false,
+      "must_contain": ["zero-cost abstractions", "ownership and borrowing", "Servo", "garbage collection"],
+      "must_not_contain": ["Jump to content", "Create account", "Privacy Policy"],
+      "notes": "Very large page with table of contents, infobox, 60+ language links and references."
+    },
+    {
+      "id": "vercel-changelog",
+      "url": "https://vercel.com/changelog",
+      "category": "SPA / JS-rendered changelog",
+      "js_rendered": true,
+      "must_contain": ["Builds now initialize up to 14s faster", "Janos Szathmary", "Vercel CI now supports public GitHub repositories", "SubQ Savant 1.4"],
+      "must_not_contain": ["Skip to content", "Log In", "Sign Up"],
+      "notes": "Content is client-rendered: the raw HTML contains only navigation. Phrases were verified against a headless Chrome DOM dump, not against any benchmarked tool. Entries rotate as new ones are published, so phrases are stable only as of the measurement date."
+    },
+    {
+      "id": "linear-home",
+      "url": "https://linear.app/",
+      "category": "marketing page",
+      "js_rendered": false,
+      "must_contain": ["The product development system for teams and agents", "Reduces noise and restores momentum", "Powering the companies building the future", "Designed for speed"],
+      "must_not_contain": ["Skip to content", "Sign up", "Contact us"],
+      "notes": "Marketing landing page with mega-menu, product screenshots and cookie chrome."
+    },
+    {
+      "id": "rust-book-ownership",
+      "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+      "category": "tutorial with code blocks",
+      "js_rendered": false,
+      "must_contain": ["govern how a Rust program manages memory", "The Stack and the Heap", "last in, first out", "solid foundation"],
+      "must_not_contain": ["Keyboard shortcuts", "Auto Light Rust Coal Navy Ayu", "Press S or / to search"],
+      "notes": "Long tutorial chapter with inline Rust code samples and a wide sidebar."
+    },
+    {
+      "id": "github-rust-release",
+      "url": "https://github.com/rust-lang/rust/releases/tag/1.76.0",
+      "category": "release notes",
+      "js_rendered": false,
+      "must_contain": ["Rust 1.76.0", "ABI compatibility", "type_name_of_val", "Stabilized APIs"],
+      "must_not_contain": ["Skip to content", "Sign in", "Cookie"],
+      "notes": "GitHub release page: release body plus repository navigation and marketing footer. `Rust 1.76.0` is the page's h1, so body-only extractors drop it."
+    },
+    {
+      "id": "postgres-join",
+      "url": "https://www.postgresql.org/docs/current/tutorial-join.html",
+      "category": "docs with tables",
+      "js_rendered": false,
+      "must_contain": ["join queries", "multiple tables at once", "Hayward", "There is no result row"],
+      "must_not_contain": ["Supported Versions", "Donate", "Copyright"],
+      "notes": "Short SQL tutorial containing two result tables and a docs nav/banner stack."
+    }
+  ]
+}
