@@ -67,7 +67,11 @@ mod tests {
     #[test]
     fn readable_article_becomes_markdown() {
         let ex = extract(ARTICLE, "https://angular.dev/guide/signals", true).unwrap();
-        assert!(ex.markdown.contains("# What are signals"), "{}", ex.markdown);
+        assert!(
+            ex.markdown.contains("# What are signals"),
+            "{}",
+            ex.markdown
+        );
         assert!(ex.markdown.contains("const count = signal(0)"));
         assert!(!ex.markdown.contains("footer junk"), "{}", ex.markdown);
     }
