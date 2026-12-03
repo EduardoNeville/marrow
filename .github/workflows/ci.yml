@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       # Pin the toolchain the checks assume instead of trusting the runner image.
       - uses: dtolnay/rust-toolchain@stable
         with:

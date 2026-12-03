@@ -128,8 +128,8 @@ page's content phrases survived and its boilerplate leaked in. Detail:
 Coverage is the share of a page's real content markers found (higher is better);
 noise is the share of boilerplate markers that leaked in (lower is better).
 marrow places 4th of 6 on coverage, lowest on noise at 0%, and fastest of the
-six on median latency: it trades some coverage for clean output. `pi-http` is
-another local tool's fetch/Readability pipeline, kept as a reference row.
+six on median latency: it trades some coverage for clean output. `pi-http` is the fetch + Readability + turndown pipeline pi-web-access uses today,
+kept as a reference row because it is what marrow replaces in that setup.
 Caveat: one run, one machine, 10 fixtures, and the single JavaScript fixture
 decides a tenth of every tool's coverage, so small gaps are noise.
 
@@ -159,10 +159,14 @@ cargo test -- --ignored                 # one live fetch of example.com
 cargo clippy --all-targets -- -D warnings
 python3 bench/bench.py --render          # rebuild bench/RESULTS.md from results.json
 python3 bench/bench.py                   # refetch every fixture with every tool
+python3 bench/verify_fixtures.py         # check the fixture markers still exist
 ```
 
-`bench/bench.py` expects `marrow serve` on port 3002 and keeps machine-specific
-tool paths at the top of the file; edit those to run it elsewhere.
+The benchmark needs `marrow serve` on port 3002 and the comparison tools on the
+machine. Paths default to this project's development setup; override them with
+`MARROW_BENCH_MARROW_URL`, `MARROW_BENCH_FIRECRAWL_URL`, `MARROW_BENCH_TRAF_PYTHON`
+and `MARROW_BENCH_NPM_ROOT` (point that one at a `node_modules` holding
+`defuddle`, `linkedom`, `@mozilla/readability` and `turndown`).
 
 ## License
 
