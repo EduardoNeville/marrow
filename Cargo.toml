@@ -1,6 +1,6 @@
 [package]
 name = "marrow"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "MIT"
 description = "Local page reader for pi: fetch, extract, render to markdown on your own machine"

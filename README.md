@@ -25,7 +25,7 @@ Same pages, same machine, numbers: [bench/RESULTS.md](bench/RESULTS.md).
 
 ```sh
 cargo install --git https://github.com/EduardoNeville/marrow --locked
-cargo install --git https://github.com/EduardoNeville/marrow --tag v0.1.0 --locked  # pinned
+cargo install --git https://github.com/EduardoNeville/marrow --tag v0.1.1 --locked  # pinned
 ```
 
 There are no prebuilt binaries yet. JavaScript pages need a Chromium: marrow
