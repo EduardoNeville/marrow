@@ -41,8 +41,14 @@ pub fn find_chrome() -> Option<PathBuf> {
         let Some(rev) = name.strip_prefix("chromium-") else {
             continue;
         };
-        let Ok(rev) = rev.parse::<u64>() else { continue };
-        for rel in ["chrome-linux64/chrome", "chrome-linux/chrome", "chrome-mac/Chromium.app/Contents/MacOS/Chromium"] {
+        let Ok(rev) = rev.parse::<u64>() else {
+            continue;
+        };
+        for rel in [
+            "chrome-linux64/chrome",
+            "chrome-linux/chrome",
+            "chrome-mac/Chromium.app/Contents/MacOS/Chromium",
+        ] {
             let candidate = entry.path().join(rel);
             if candidate.is_file() && best.as_ref().is_none_or(|(r, _)| rev > *r) {
                 best = Some((rev, candidate));
@@ -53,7 +59,10 @@ pub fn find_chrome() -> Option<PathBuf> {
 }
 
 pub async fn render(url: &str, chrome: &Path) -> Result<String> {
-    if !matches!(Url::parse(url).map(|u| u.scheme().to_string()).as_deref(), Ok("http") | Ok("https")) {
+    if !matches!(
+        Url::parse(url).map(|u| u.scheme().to_string()).as_deref(),
+        Ok("http") | Ok("https")
+    ) {
         bail!("refusing to render non-http url");
     }
     let config = BrowserConfig::builder()
