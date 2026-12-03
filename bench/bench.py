@@ -11,6 +11,7 @@ never a success.
 import argparse
 import json
 import math
+import os
 import statistics
 import subprocess
 import sys
@@ -24,10 +25,10 @@ FIXTURES = BENCH_DIR / "fixtures.json"
 RESULTS_JSON = BENCH_DIR / "results.json"
 RESULTS_MD = BENCH_DIR / "RESULTS.md"
 
-NPM_ROOT = "/home/eduardoneville/.pi/agent/npm/node_modules"
-TRAF_PYTHON = "/tmp/traf-venv/bin/python"
-MARROW_BASE = "http://127.0.0.1:3002"
-FIRECRAWL_BASE = "http://127.0.0.1:3010"
+NPM_ROOT = os.environ.get("MARROW_BENCH_NPM_ROOT", "/home/eduardoneville/.pi/agent/npm/node_modules")
+TRAF_PYTHON = os.environ.get("MARROW_BENCH_TRAF_PYTHON", "/tmp/traf-venv/bin/python")
+MARROW_BASE = os.environ.get("MARROW_BENCH_MARROW_URL", "http://127.0.0.1:3002")
+FIRECRAWL_BASE = os.environ.get("MARROW_BENCH_FIRECRAWL_URL", "http://127.0.0.1:3010")
 TIMEOUT_S = 90
 JINA_PAUSE_S = 3
 
@@ -286,12 +287,12 @@ def render(results, fixtures):
     lines.append("# marrow vs. other crawlers/extractors: a small reproducible benchmark\n")
     lines.append(
         f"**Verdict.** Over {len(fixtures)} fixtures and {len(tool_names)} tools, "
-        + (f"{', '.join(f'`{t}`' for t in front)} were tied at the top with {best['coverage']:.0%} mean marker "
+        + (f"{human_list(front)} were tied at the top with {best['coverage']:.0%} mean marker "
            f"coverage; " if len(front) > 1 else f"`{front[0]}` had the highest mean marker coverage "
            f"({best['coverage']:.0%}); ")
         + f"marrow scored {marrow['coverage']:.0%}, "
         f"{ordinal(rank)} of {len(tool_names)}"
-        + (f" (level with {', '.join(f'`{t}`' for t in tied)})" if tied else "") + ". "
+        + (f" (level with {human_list(tied)})" if tied else "") + ". "
         + js_verdict(aggs, js_ids)
         + f"Median latency stayed between {min(medians)/1000:.1f}s and {max(medians)/1000:.1f}s per page and "
         f"boilerplate leakage ranged from {min(a['noise'] for a in aggs.values()):.0%} to "
@@ -415,10 +416,16 @@ def render(results, fixtures):
                  "python3 -m venv /tmp/traf-venv && /tmp/traf-venv/bin/pip install trafilatura==2.4.0\n"
                  "# marrow must already be listening on 127.0.0.1:3002\n"
                  "python3 bench/bench.py            # re-run everything, rewrites results.json + RESULTS.md\n"
-                 "python3 bench/bench.py --render   # rebuild RESULTS.md from the existing results.json\n```\n")
-    lines.append("Paths in `bench/bench.py` point at this machine: `/tmp/fcroot/bin/firecrawl-local`, "
-                 "`/tmp/traf-venv/bin/python`, and the npm tree holding `defuddle`/`linkedom`/`@mozilla/readability`/"
-                 "`turndown`. Change the constants at the top of the file to run it elsewhere.\n")
+                 "python3 bench/bench.py --render   # rebuild RESULTS.md from the existing results.json\n"
+                 "python3 bench/verify_fixtures.py  # re-check every marker against the live page\n```\n")
+    lines.append("Defaults match the commands above. Override them with `MARROW_BENCH_MARROW_URL`, "
+                 "`MARROW_BENCH_FIRECRAWL_URL`, `MARROW_BENCH_TRAF_PYTHON` (the venv python) and "
+                 "`MARROW_BENCH_NPM_ROOT` (the `node_modules` holding `defuddle`, `linkedom`, "
+                 "`@mozilla/readability` and `turndown`). Set the npm root before the first run: "
+                 "`MARROW_BENCH_NPM_ROOT=$(npm root -g)`.\n")
+    lines.append("`bench/verify_fixtures.py` re-fetches every fixture and reports, per marker, whether it is still on "
+                 "the page. Fixtures rot when pages are edited, and a stale marker silently lowers every tool's "
+                 "coverage.\n")
     return "\n".join(lines)
 
 
@@ -443,6 +450,15 @@ def ordinal(n):
     return f"{n}th" if 10 <= n % 100 <= 20 else {1: "1st", 2: "2nd", 3: "3rd"}.get(n % 10, f"{n}th")
 
 
+def human_list(names):
+    names = [f"`{n}`" for n in names]
+    if len(names) <= 1:
+        return "".join(names)
+    if len(names) == 2:
+        return f"{names[0]} and {names[1]}"
+    return ", ".join(names[:-1]) + " and " + names[-1]
+
+
 def caveats(results, fixtures, aggs, tool_names):
     rows = results["rows"]
     notes = []
@@ -463,11 +479,14 @@ def caveats(results, fixtures, aggs, tool_names):
         if not ahead:
             notes.append("No tool beat marrow on mean coverage in this run.")
         cleanest = min(aggs, key=lambda t: aggs[t]["noise"])
-        tied_clean = [t for t in tool_names if abs(aggs[t]["noise"] - marrow["noise"]) < 1e-9]
-        notes.append(f"Marrow's mean boilerplate leakage was {marrow['noise']:.0%}, "
-                     f"{'shared with ' + ', '.join(f'`{t}`' for t in tied_clean if t != 'marrow') if len(tied_clean) > 1 else 'the only tool at that level'} "
-                     f"out of {len(tool_names)} tools (best: `{cleanest}` {aggs[cleanest]['noise']:.0%}); it trades "
-                     f"some coverage for that, as the rows above show.")
+        if abs(aggs[cleanest]["noise"] - marrow["noise"]) < 1e-9:
+            notes.append(
+                f"Marrow had the lowest boilerplate leakage of the {len(tool_names)} tools "
+                f"({marrow['noise']:.0%}); the coverage gaps above are what it trades for that.")
+        else:
+            notes.append(
+                f"Marrow leaked {marrow['noise']:.0%} of boilerplate markers; `{cleanest}` was cleanest at "
+                f"{aggs[cleanest]['noise']:.0%}.")
         js_ids = [f["id"] for f in fixtures if f.get("js_rendered")]
         for fixture_id in js_ids:
             mine = marrow["per_fixture"][fixture_id]
@@ -485,11 +504,14 @@ def caveats(results, fixtures, aggs, tool_names):
                              for f in worst)
                  + ". A fixture where every tool scores low says more about the fixture (JS shell, non-article "
                    "layout, anti-bot wall) than about the tools.")
+    missed = []
     for tool in tool_names:
         a = aggs[tool]
         lost = [fid for fid, r in a["per_fixture"].items() if r["ok"] and r["coverage"] < 1]
         if lost:
-            notes.append(f"`{tool}` missed at least one content marker on: {', '.join(f'`{i}`' for i in lost)}.")
+            missed.append(f"`{tool}` ({', '.join(lost)})")
+    if missed:
+        notes.append("Content markers missed, by tool: " + "; ".join(missed) + ".")
     noisy = sorted(tool_names, key=lambda t: -aggs[t]["noise"])[:3]
     notes.append("Highest mean boilerplate leakage: "
                  + ", ".join(f"`{t}` {aggs[t]['noise']:.0%}" for t in noisy)
