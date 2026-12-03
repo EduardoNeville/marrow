@@ -1,0 +1,29 @@
+[package]
+name = "marrow"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Local page reader for pi: fetch, extract, render to markdown on your own machine"
+repository = "https://github.com/EduardoNeville/marrow"
+readme = "README.md"
+keywords = ["scraper", "markdown", "readability", "headless-chrome", "local-first"]
+categories = ["command-line-utilities", "web-programming"]
+
+[dependencies]
+anyhow = "1"
+axum = "0.8"
+chromiumoxide = "0.9"
+dom_smoothie = "0.20"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+htmd = "0.7"
+reqwest = { version = "0.13", default-features = false, features = [
+  "rustls",
+  "webpki-roots",
+  "gzip",
+  "brotli",
+  "charset",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "sync"] }
+url = "2"
