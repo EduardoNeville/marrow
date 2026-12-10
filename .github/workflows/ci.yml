@@ -7,6 +7,10 @@ on:
     branches: [master]
   pull_request:
     branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -17,9 +21,10 @@ env:
 
 jobs:
   test:
-    # ubuntu-latest ships a stable Rust toolchain via rustup.
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Self-hosted by request. This repository is public, so fork pull requests
+    # that run workflows execute on the host.
+    runs-on: [self-hosted, linux, x64, phalanx]
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       # Pin the toolchain the checks assume instead of trusting the runner image.
